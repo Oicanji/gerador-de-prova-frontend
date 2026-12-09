@@ -1,6 +1,6 @@
 (function () {
   const STORAGE_URL_KEY = "ifsc-editor-pr-backend-url";
-  const DEFAULT_BASE_URL = "https://gerador-prova-api.oicanji.workers.dev";
+  const DEFAULT_BASE_URL = "https://prova.oicanji.com";
   const CHUNK_SIZE = 5 * 1024 * 1024;
   const HEALTH_POLL_MS = 120000;
   const JOB_POLL_MS = 3000;
@@ -26,7 +26,10 @@
     try {
       const stored = localStorage.getItem(STORAGE_URL_KEY);
       if (stored && String(stored).trim()) {
-        return String(stored).trim().replace(/\/$/, "");
+        const value = String(stored).trim().replace(/\/$/, "");
+        if (!/workers\.dev|onrender\.com/i.test(value)) {
+          return value;
+        }
       }
     } catch (_) {}
     const fromCfg = cfg.BACKEND_BASE_URL;

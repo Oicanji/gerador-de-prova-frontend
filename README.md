@@ -1,7 +1,7 @@
-# gerador-de-prova-frontend
+# Prova++: Montador de provas(ineitor)
 
-Editor web do pacote personalizado PROVA ou `.pr` (GitHub Pages).
+Editor web do pacote `.pr`.
 
-**URL publicada:** https://oicanji.github.io/gerador-de-prova-frontend/  #dps eu mudo isso
+**Site:** https://prova.oicanji.com
 
-Geração de PDF via API: https://gerador-de-prova-backend.onrender.com/
+**API:** https://prova.oicanji.com/api/
