@@ -1,0 +1,27 @@
+name: Publicar na VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: producao
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: producao
+      url: https://prova.oicanji.com
+    steps:
+      - name: Atualizar o servidor
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' '77.216.228.220 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHRsWGP/AkML6dYUwtdqbEBPrWO8Sj2+5aZpseIs11Do' >> ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes root@77.216.228.220 deploy:prova-frontend
